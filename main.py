@@ -10,10 +10,14 @@ LINE = (
 
 
 def main() -> None:
+    if not 1 <= len(LINE) <= 160 or "\n" in LINE or not LINE.strip():
+        raise ValueError("entry must be one non-empty line of 1-160 characters")
     raw = os.environ.get("MAKEFUN_OUTPUT_DIR", "")
     target = Path(raw.strip()) if raw.strip() else Path("/output")
     target.mkdir(parents=True, exist_ok=True)
-    (target / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    tmp = target / "entry.txt.tmp"
+    tmp.write_text(LINE + "\n", encoding="utf-8")
+    tmp.replace(target / "entry.txt")
 
 
 if __name__ == "__main__":
